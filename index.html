@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天之阁导航</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #f39c12;
+            --background-color: #f5f7fa;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 顶部导航 */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0 0 15px 15px;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 5px;
+            overflow-x: auto;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab-btn {
+            padding: 8px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            color: white;
+        }
+        
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+        }
+        
+        /* 轮播壁纸区域 */
+        .wallpaper-section {
+            position: relative;
+            height: 300px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .wallpaper-carousel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .wallpaper-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .wallpaper-slide.active {
+            opacity: 1;
+        }
+        
+        .wallpaper-controls {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        /* 搜索引擎区域 */
+        .search-section {
+            background: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+        }
+        
+        .search-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+        }
+        
+        .search-engines {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .engine-btn {
+            padding: 6px 12px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .engine-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* 分类导航区域 */
+        .categories-section {
+            padding: 20px 0;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #2c3e50;
+        }
+        
+        .edit-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+            background: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover .category-icon {
+            transform: rotate(10deg) scale(1.1);
+            background: var(--secondary-color);
+        }
+        
+        .category-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .category-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .edit-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover .edit-overlay {
+            opacity: 1;
+        }
+        
+        .icon-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .edit-icon {
+            background: var(--primary-color);
+        }
+        
+        .delete-icon {
+            background: #ff4d4f;
+        }
+        
+        /* 天阶功法区域 */
+        .wisdom-section {
+            background: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .wisdom-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .wisdom-content {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        
+        .wisdom-content:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+        }
+        
+        .wisdom-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        /* 书架区域 */
+        .bookshelf-section {
+            background: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .bookshelf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .book-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .book-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-icon {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        .book-title {
+            font-size: 12px;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        /* 文件上传区域 */
+        .upload-section {
+            background: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: #f9f9f9;
+        }
+        
+        .upload-area i {
+            font-size: 48px;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+        
+        .uploaded-files {
+            margin-top: 20px;
+        }
+        
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        /* 页面内容区域 */
+        .page-section {
+            display: none;
+            padding: 20px 0;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .cancel-btn {
+            background: #f5f5f5;
+            color: #333;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .save-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        /* 图标上传样式 */
+        .icon-upload-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon-preview {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .icon-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .icon-upload-btn {
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        /* 壁纸管理相关样式 */
+        .wallpaper-item {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .wallpaper-item:hover {
+            transform: scale(1.05);
+        }
+
+        .wallpaper-item:hover .wallpaper-overlay {
+            opacity: 1 !important;
+        }
+
+        .wallpaper-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* 文件上传区域样式增强 */
+        .upload-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .upload-preview-item {
+            position: relative;
+            width: 100px;
+            height: 60px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .upload-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-preview-item .remove-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* 壁纸加载状态 */
+        .wallpaper-loading {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* 壁纸管理模态框 */
+        .wallpaper-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 12px;
+            }
+            
+            .wallpaper-section {
+                height: 200px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .nav-tabs {
+                overflow-x: auto;
+                max-width: 100%;
+            }
+            
+            .wallpaper-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .category-card {
+                padding: 12px 8px;
+            }
+            
+            .category-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+            
+            .category-name {
+                font-size: 12px;
+            }
+            
+            .wallpaper-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <div class="top-nav">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>天之阁</span>
+            </div>
+            
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="home">首页导航</button>
+                <button class="tab-btn" data-tab="tools">工具录</button>
+                <button class="tab-btn" data-tab="books">书籍录</button>
+                <button class="tab-btn" data-tab="funds">基金录</button>
+                <button class="tab-btn" data-tab="programming">编程录</button>
+                <button class="tab-btn" data-tab="cet4">四级录</button>
+                <button class="tab-btn" data-tab="civil">考公录</button>
+                <button class="tab-btn" data-tab="entertainment">娱乐录</button>
+            </div>
+        </div>
+        
+        <!-- 首页内容 -->
+        <div class="home-section page-section active" id="homeSection">
+            <!-- 壁纸区域 -->
+            <section class="wallpaper-section">
+                <div class="wallpaper-carousel" id="wallpaperCarousel">
+                    <!-- 壁纸将通过JavaScript动态生成 -->
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+                <div class="wallpaper-controls">
+                    <button class="btn" id="changeWallpaperBtn">
+                        <i class="fas fa-image"></i> 更换壁纸
+                    </button>
+                    <button class="btn delete-wallpaper-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> 删除壁纸
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 搜索引擎区域 -->
+            <section class="search-section">
+                <h3>搜索引擎</h3>
+                <div class="search-form">
+                    <input type="text" class="search-input" id="searchInput" placeholder="输入搜索内容...">
+                    <button class="search-btn" id="searchBtn">搜索</button>
+                </div>
+                <div class="search-engines">
+                    <button class="engine-btn active" data-engine="baidu">百度</button>
+                    <button class="engine-btn" data-engine="google">谷歌</button>
+                    <button class="engine-btn" data-engine="bing">必应</button>
+                    <button class="engine-btn" data-engine="github">GitHub</button>
+                </div>
+            </section>
+            
+            <!-- 分类导航区域 -->
+            <section class="categories-section">
+                <div class="section-title">
+                    <span>快速导航</span>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="showPage('tools')">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="category-name">工具录</div>
+                    </div>
+                    <div class="category-card" onclick="showPage('books')">
+                        <div class="category-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="category-name">书籍录</div>
+                    </div>
+                    <div class="category-card" onclick="showPage('funds')">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="category-name">基金录</div>
+                    </div>
+                    <div class="category-card" onclick="showPage('programming')">
+                        <div class="category-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="category-name">编程录</div>
+                    </div>
+                    <div class="category-card" onclick="showPage('cet4')">
+                        <div class="category-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="category-name">四级录</div>
+                    </div>
+                    <div class="category-card" onclick="showPage('civil')">
+                        <div class="category-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="category-name">考公录</div>
+                    </div>
+                    <div class="category-card" onclick="showPage('entertainment')">
+                        <div class="category-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="category-name">娱乐录</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 天阶功法区域 -->
+            <section class="wisdom-section">
+                <div class="wisdom-header">
+                    <h3>天阶功法</h3>
+                    <button class="save-btn" id="saveHomeWisdomBtn">保存功法</button>
+                </div>
+                <textarea class="wisdom-content" id="homeWisdomContent" placeholder="记录您的功法和心得..."></textarea>
+            </section>
+        </div>
+        
+        <!-- 其他页面内容保持不变 -->
+        <!-- 工具录页面 -->
+        <div class="tools-section page-section" id="toolsSection">
+            <!-- 壁纸区域 -->
+            <section class="wallpaper-section">
+                <div class="wallpaper-carousel" id="toolsWallpaperCarousel">
+                    <!-- 壁纸将通过JavaScript动态生成 -->
+                </div>
+                <div class="carousel-dots" id="toolsCarouselDots"></div>
+                <div class="wallpaper-controls">
+                    <button class="btn" id="changeToolsWallpaperBtn">
+                        <i class="fas fa-image"></i> 更换壁纸
+                    </button>
+                    <button class="btn delete-wallpaper-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> 删除壁纸
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 格式转换工具区域 -->
+            <section class="categories-section">
+                <div class="section-title">
+                    <span>格式转换工具</span>
+                    <button class="edit-btn" data-category="format">添加工具</button>
+                </div>
+                <div class="categories-grid" id="format-category">
+                    <!-- 分类项将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 论文工具区域 -->
+            <section class="categories-section">
+                <div class="section-title">
+                    <span>论文工具</span>
+                    <button class="edit-btn" data-category="paper">添加工具</button>
+                </div>
+                <div class="categories-grid" id="paper-category">
+                    <!-- 分类项将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 综合工具区域 -->
+            <section class="categories-section">
+                <div class="section-title">
+                    <span>综合工具</span>
+                    <button class="edit-btn" data-category="novel">添加工具</button>
+                </div>
+                <div class="categories-grid" id="novel-category">
+                    <!-- 分类项将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 天阶功法区域 -->
+            <section class="wisdom-section">
+                <div class="wisdom-header">
+                    <h3>天阶功法</h3>
+                    <button class="save-btn" id="saveToolsWisdomBtn">保存功法</button>
+                </div>
+                <textarea class="wisdom-content" id="toolsWisdomContent" placeholder="记录您的工具使用心得..."></textarea>
+            </section>
+        </div>
+        
+        <!-- 其他页面内容保持不变 -->
+        <!-- 书籍录页面 -->
+        <div class="books-section page-section" id="booksSection">
+            <!-- 壁纸区域 -->
+            <section class="wallpaper-section">
+                <div class="wallpaper-carousel" id="booksWallpaperCarousel">
+                    <!-- 壁纸将通过JavaScript动态生成 -->
+                </div>
+                <div class="carousel-dots" id="booksCarouselDots"></div>
+                <div class="wallpaper-controls">
+                    <button class="btn" id="changeBooksWallpaperBtn">
+                        <i class="fas fa-image"></i> 更换壁纸
+                    </button>
+                    <button class="btn delete-wallpaper-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> 删除壁纸
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 文件上传区域 -->
+            <section class="upload-section">
+                <div class="wisdom-header">
+                    <h3>书籍上传</h3>
+                </div>
+                <div class="upload-area" id="booksUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>点击或拖拽书籍文件到此处上传</p>
+                    <p style="font-size: 14px; color: #666;">支持PDF、EPUB、MOBI格式</p>
+                </div>
+                <input type="file" id="booksFileInput" style="display: none;" accept=".pdf,.epub,.mobi" multiple>
+                <div class="uploaded-files" id="booksUploadedFiles">
+                    <!-- 上传的文件将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 书架区域 -->
+            <section class="bookshelf-section">
+                <div class="wisdom-header">
+                    <h3>我的书架</h3>
+                </div>
+                <div class="bookshelf-grid" id="bookshelfGrid">
+                    <!-- 书架内容将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 天阶功法区域 -->
+            <section class="wisdom-section">
+                <div class="wisdom-header">
+                    <h3>天阶功法</h3>
+                    <button class="save-btn" id="saveBooksWisdomBtn">保存功法</button>
+                </div>
+                <textarea class="wisdom-content" id="booksWisdomContent" placeholder="记录您的读书功法和心得..."></textarea>
+            </section>
+        </div>
+        
+        <!-- 其他页面内容保持不变 -->
+        <!-- 基金录页面 -->
+        <div class="funds-section page-section" id="fundsSection">
+            <!-- 壁纸区域 -->
+            <section class="wallpaper-section">
+                <div class="wallpaper-carousel" id="fundsWallpaperCarousel">
+                    <!-- 壁纸将通过JavaScript动态生成 -->
+                </div>
+                <div class="carousel-dots" id="fundsCarouselDots"></div>
+                <div class="wallpaper-controls">
+                    <button class="btn" id="changeFundsWallpaperBtn">
+                        <i class="fas fa-image"></i> 更换壁纸
+                    </button>
+                    <button class="btn delete-wallpaper-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> 删除壁纸
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 基金页面嵌入 -->
+            <section class="search-section" style="height: 600px; padding: 0; overflow: hidden;">
+                <iframe src="https://fund.eastmoney.com/" style="width: 100%; height: 100%; border: none; border-radius: var(--border-radius);"></iframe>
+            </section>
+            
+            <!-- 天阶功法区域 -->
+            <section class="wisdom-section">
+                <div class="wisdom-header">
+                    <h3>天阶功法</h3>
+                    <button class="save-btn" id="saveFundsWisdomBtn">保存功法</button>
+                </div>
+                <textarea class="wisdom-content" id="fundsWisdomContent" placeholder="记录您的投资功法和心得..."></textarea>
+            </section>
+        </div>
+        
+        <!-- 其他页面内容保持不变 -->
+        <!-- 编程录页面 -->
+        <div class="programming-section page-section" id="programmingSection">
+            <!-- 壁纸区域 -->
+            <section class="wallpaper-section">
+                <div class="wallpaper-carousel" id="programmingWallpaperCarousel">
+                    <!-- 壁纸将通过JavaScript动态生成 -->
+                </div>
+                <div class="carousel-dots" id="programmingCarouselDots"></div>
+                <div class="wallpaper-controls">
+                    <button class="btn" id="changeProgrammingWallpaperBtn">
+                        <i class="fas fa-image"></i> 更换壁纸
+                    </button>
+                    <button class="btn delete-wallpaper-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> 删除壁纸
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 编程资源区域 -->
+            <section class="categories-section">
+                <div class="section-title">
+                    <span>编程资源</span>
+                    <button class="edit-btn" data-category="programming">添加资源</button>
+                </div>
+                <div class="categories-grid" id="programming-category">
+                    <!-- 分类项将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 编程书架区域 -->
+            <section class="bookshelf-section">
+                <div class="wisdom-header">
+                    <h3>编程书架</h3>
+                </div>
+                <div class="bookshelf-grid" id="programmingBookshelfGrid">
+                    <!-- 书架内容将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 天阶功法区域 -->
+            <section class="wisdom-section">
+                <div class="wisdom-header">
+                    <h3>天阶功法</h3>
+                    <button class="save-btn" id="saveProgrammingWisdomBtn">保存功法</button>
+                </div>
+                <textarea class="wisdom-content" id="programmingWisdomContent" placeholder="记录您的编程功法和心得..."></textarea>
+            </section>
+        </div>
+        
+        <!-- 其他页面内容保持不变 -->
+        <!-- 四级录页面 -->
+        <div class="cet4-section page-section" id="cet4Section">
+            <!-- 壁纸区域 -->
+            <section class="wallpaper-section">
+                <div class="wallpaper-carousel" id="cet4WallpaperCarousel">
+                    <!-- 壁纸将通过JavaScript动态生成 -->
+                </div>
+                <div class="carousel-dots" id="cet4CarouselDots"></div>
+                <div class="wallpaper-controls">
+                    <button class="btn" id="changeCet4WallpaperBtn">
+                        <i class="fas fa-image"></i> 更换壁纸
+                    </button>
+                    <button class="btn delete-wallpaper-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> 删除壁纸
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 四级资源区域 -->
+            <section class="categories-section">
+                <div class="section-title">
+                    <span>四级资源</span>
+                    <button class="edit-btn" data-category="cet4">添加资源</button>
+                </div>
+                <div class="categories-grid" id="cet4-category">
+                    <!-- 分类项将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 四级书架区域 -->
+            <section class="bookshelf-section">
+                <div class="wisdom-header">
+                    <h3>四级资料书架</h3>
+                </div>
+                <div class="bookshelf-grid" id="cet4BookshelfGrid">
+                    <!-- 书架内容将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 天阶功法区域 -->
+            <section class="wisdom-section">
+                <div class="wisdom-header">
+                    <h3>天阶功法</h3>
+                    <button class="save-btn" id="saveCet4WisdomBtn">保存功法</button>
+                </div>
+                <textarea class="wisdom-content" id="cet4WisdomContent" placeholder="记录您的四级备考功法和心得..."></textarea>
+            </section>
+        </div>
+        
+        <!-- 其他页面内容保持不变 -->
+        <!-- 考公录页面 -->
+        <div class="civil-section page-section" id="civilSection">
+            <!-- 壁纸区域 -->
+            <section class="wallpaper-section">
+                <div class="wallpaper-carousel" id="civilWallpaperCarousel">
+                    <!-- 壁纸将通过JavaScript动态生成 -->
+                </div>
+                <div class="carousel-dots" id="civilCarouselDots"></div>
+                <div class="wallpaper-controls">
+                    <button class="btn" id="changeCivilWallpaperBtn">
+                        <i class="fas fa-image"></i> 更换壁纸
+                    </button>
+                    <button class="btn delete-wallpaper-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> 删除壁纸
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 考公资源区域 -->
+            <section class="categories-section">
+                <div class="section-title">
+                    <span>考公资源</span>
+                    <button class="edit-btn" data-category="civil">添加资源</button>
+                </div>
+                <div class="categories-grid" id="civil-category">
+                    <!-- 分类项将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 考公书架区域 -->
+            <section class="bookshelf-section">
+                <div class="wisdom-header">
+                    <h3>考公资料书架</h3>
+                </div>
+                <div class="bookshelf-grid" id="civilBookshelfGrid">
+                    <!-- 书架内容将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 天阶功法区域 -->
+            <section class="wisdom-section">
+                <div class="wisdom-header">
+                    <h3>天阶功法</h3>
+                    <button class="save-btn" id="saveCivilWisdomBtn">保存功法</button>
+                </div>
+                <textarea class="wisdom-content" id="civilWisdomContent" placeholder="记录您的考公备考功法和心得..."></textarea>
+            </section>
+        </div>
+        
+        <!-- 其他页面内容保持不变 -->
+        <!-- 娱乐录页面 -->
+        <div class="entertainment-section page-section" id="entertainmentSection">
+            <!-- 壁纸区域 -->
+            <section class="wallpaper-section">
+                <div class="wallpaper-carousel" id="entertainmentWallpaperCarousel">
+                    <!-- 壁纸将通过JavaScript动态生成 -->
+                </div>
+                <div class="carousel-dots" id="entertainmentCarouselDots"></div>
+                <div class="wallpaper-controls">
+                    <button class="btn" id="changeEntertainmentWallpaperBtn">
+                        <i class="fas fa-image"></i> 更换壁纸
+                    </button>
+                    <button class="btn delete-wallpaper-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> 删除壁纸
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 娱乐资源区域 -->
+            <section class="categories-section">
+                <div class="section-title">
+                    <span>娱乐资源</span>
+                    <button class="edit-btn" data-category="entertainment">添加资源</button>
+                </div>
+                <div class="categories-grid" id="entertainment-category">
+                    <!-- 分类项将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 天阶功法区域 -->
+            <section class="wisdom-section">
+                <div class="wisdom-header">
+                    <h3>天阶功法</h3>
+                    <button class="save-btn" id="saveEntertainmentWisdomBtn">保存功法</button>
+                </div>
+                <textarea class="wisdom-content" id="entertainmentWisdomContent" placeholder="记录您的娱乐心得和感悟..."></textarea>
+            </section>
+        </div>
+    </div>
+    
+    <!-- 壁纸更换模态框 -->
+    <div class="modal" id="wallpaperModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">更换壁纸</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">上传壁纸</label>
+                <input type="file" class="form-input" id="wallpaperUpload" accept="image/*">
+                <p style="font-size: 12px; color: #666; margin-top: 5px;">支持jpg、png、webp格式，最大5MB</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">或输入图片链接</label>
+                <input type="text" class="form-input" id="wallpaperUrl" placeholder="输入图片URL">
+                <p style="font-size: 12px; color: #666; margin-top: 5px;">支持网络图片链接</p>
+            </div>
+            <div class="form-actions">
+                <button class="cancel-btn">取消</button>
+                <button class="save-btn" id="saveWallpaperBtn">保存壁纸</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加分类项模态框 -->
+    <div class="modal" id="editItemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">添加分类项</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">名称</label>
+                <input type="text" class="form-input" id="itemName" placeholder="输入名称">
+            </div>
+            <div class="form-group">
+                <label class="form-label">图标</label>
+                <div class="icon-upload-container">
+                    <div class="icon-preview" id="iconPreview">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <input type="file" id="iconUpload" accept="image/*" style="display: none;">
+                    <button class="icon-upload-btn" id="iconUploadBtn">上传图标</button>
+                    <input type="text" class="form-input" id="itemIcon" placeholder="或输入图标代码 (如: fas fa-pen)" style="flex: 1;">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">链接地址</label>
+                <input type="text" class="form-input" id="itemUrl" placeholder="输入网址">
+            </div>
+            <div class="form-actions">
+                <button class="cancel-btn">取消</button>
+                <button class="save-btn" id="saveItemBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 壁纸数据
+        let wallpapers = JSON.parse(localStorage.getItem('customWallpapers')) || [
+            "https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg",
+            "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg",
+            "https://images.pexels.com/photos/1323550/pexels-photo-1323550.jpeg",
+            "https://images.pexels.com/photos/9754/mountains-clouds-forest-fog.jpg",
+            "https://images.pexels.com/photos/624015/pexels-photo-624015.jpeg",
+            "https://images.pexels.com/photos/1029615/pexels-photo-1029615.jpeg",
+            "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+            "https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg"
+        ];
+
+        // 初始数据 - 扩展版本，每个分类都有10个以上项目
+        const initialData = {
+            format: [
+                { name: "PDF转换器", icon: "fas fa-file-pdf", url: "https://smallpdf.com/cn/pdf-to-word" },
+                { name: "图片格式转换", icon: "fas fa-image", url: "https://convertio.co/zh/image-converter/" },
+                { name: "视频格式转换", icon: "fas fa-video", url: "https://www.onlineconverter.com/video" },
+                { name: "音频格式转换", icon: "fas fa-music", url: "https://online-audio-converter.com/" },
+                { name: "文档转换器", icon: "fas fa-file-word", url: "https://www.zamzar.com/" },
+                { name: "在线压缩工具", icon: "fas fa-compress", url: "https://www.ilovepdf.com/compress_pdf" },
+                { name: "CAD转换器", icon: "fas fa-drafting-compass", url: "https://www.cadsofttools.com/" },
+                { name: "电子书转换", icon: "fas fa-book", url: "https://www.epubconverter.com/" },
+                { name: "字体转换器", icon: "fas fa-font", url: "https://www.fontconverter.org/" },
+                { name: "3D模型转换", icon: "fas fa-cube", url: "https://www.meshconvert.com/" }
+            ],
+            paper: [
+                { name: "知网", icon: "fas fa-graduation-cap", url: "https://www.cnki.net/" },
+                { name: "万方数据", icon: "fas fa-database", url: "http://www.wanfangdata.com.cn/" },
+                { name: "维普资讯", icon: "fas fa-book-open", url: "http://www.cqvip.com/" },
+                { name: "Google学术", icon: "fab fa-google", url: "https://scholar.google.com/" },
+                { name: "百度学术", icon: "fab fa-baidu", url: "https://xueshu.baidu.com/" },
+                { name: "文献管理", icon: "fas fa-clipboard-list", url: "https://www.endnote.com/" },
+                { name: "论文查重", icon: "fas fa-search", url: "https://www.paperpass.com/" },
+                { name: "参考文献生成", icon: "fas fa-quote-right", url: "https://www.citethisforme.com/" },
+                { name: "论文排版", icon: "fas fa-edit", url: "https://www.overleaf.com/" },
+                { name: "学术翻译", icon: "fas fa-language", url: "https://fanyi.baidu.com/" }
+            ],
+            novel: [
+                { name: "起点中文网", icon: "fas fa-book-reader", url: "https://www.qidian.com/" },
+                { name: "晋江文学城", icon: "fas fa-feather-alt", url: "http://www.jjwxc.net/" },
+                { name: "纵横中文网", icon: "fas fa-pen-nib", url: "http://www.zongheng.com/" },
+                { name: "小说阅读网", icon: "fas fa-bookmark", url: "http://www.readnovel.com/" },
+                { name: "潇湘书院", icon: "fas fa-scroll", url: "http://www.xxsy.net/" },
+                { name: "红袖添香", icon: "fas fa-heart", url: "http://www.hongxiu.com/" },
+                { name: "小说下载", icon: "fas fa-download", url: "https://www.xinshu.com/" },
+                { name: "有声小说", icon: "fas fa-headphones", url: "https://www.tingchina.com/" },
+                { name: "小说排行榜", icon: "fas fa-chart-line", url: "https://www.qidian.com/rank" },
+                { name: "作家专区", icon: "fas fa-user-edit", url: "https://author.qidian.com/" }
+            ],
+            programming: [
+                { name: "GitHub", icon: "fab fa-github", url: "https://github.com/" },
+                { name: "Stack Overflow", icon: "fab fa-stack-overflow", url: "https://stackoverflow.com/" },
+                { name: "MDN Web Docs", icon: "fab fa-mdn", url: "https://developer.mozilla.org/" },
+                { name: "菜鸟教程", icon: "fas fa-code", url: "https://www.runoob.com/" },
+                { name: "LeetCode", icon: "fas fa-laptop-code", url: "https://leetcode.com/" },
+                { name: "CSDN", icon: "fas fa-code", url: "https://www.csdn.net/" },
+                { name: "知乎编程", icon: "fab fa-zhihu", url: "https://www.zhihu.com/topic/19559450/hot" },
+                { name: "V2EX", icon: "fas fa-comments", url: "https://www.v2ex.com/" },
+                { name: "掘金", icon: "fas fa-gem", url: "https://juejin.cn/" },
+                { name: "SegmentFault", icon: "fas fa-code-branch", url: "https://segmentfault.com/" },
+                { name: "W3Schools", icon: "fas fa-school", url: "https://www.w3schools.com/" },
+                { name: "FreeCodeCamp", icon: "fas fa-campground", url: "https://www.freecodecamp.org/" },
+                { name: "CodePen", icon: "fas fa-pen", url: "https://codepen.io/" },
+                { name: "JSFiddle", icon: "fas fa-js", url: "https://jsfiddle.net/" }
+            ],
+            cet4: [
+                { name: "四级词汇", icon: "fas fa-book", url: "#" },
+                { name: "历年真题", icon: "fas fa-file-alt", url: "#" },
+                { name: "听力练习", icon: "fas fa-headphones", url: "#" },
+                { name: "写作模板", icon: "fas fa-pen", url: "#" },
+                { name: "阅读理解", icon: "fas fa-book-reader", url: "#" },
+                { name: "语法精讲", icon: "fas fa-language", url: "#" },
+                { name: "口语练习", icon: "fas fa-microphone", url: "#" },
+                { name: "翻译技巧", icon: "fas fa-exchange-alt", url: "#" },
+                { name: "模拟考试", icon: "fas fa-clipboard-list", url: "#" },
+                { name: "高频词汇", icon: "fas fa-font", url: "#" },
+                { name: "备考计划", icon: "fas fa-calendar-alt", url: "#" },
+                { name: "考试技巧", icon: "fas fa-lightbulb", url: "#" },
+                { name: "错题集", icon: "fas fa-times-circle", url: "#" },
+                { name: "学习社区", icon: "fas fa-users", url: "#" }
+            ],
+            civil: [
+                { name: "行测题库", icon: "fas fa-brain", url: "#" },
+                { name: "申论范文", icon: "fas fa-file-word", url: "#" },
+                { name: "面试技巧", icon: "fas fa-comments", url: "#" },
+                { name: "政策解读", icon: "fas fa-newspaper", url: "#" },
+                { name: "历年真题", icon: "fas fa-file-alt", url: "#" },
+                { name: "时事政治", icon: "fas fa-globe", url: "#" },
+                { name: "法律知识", icon: "fas fa-gavel", url: "#" },
+                { name: "公文写作", icon: "fas fa-pen-fancy", url: "#" },
+                { name: "数量关系", icon: "fas fa-calculator", url: "#" },
+                { name: "判断推理", icon: "fas fa-search", url: "#" },
+                { name: "资料分析", icon: "fas fa-chart-bar", url: "#" },
+                { name: "言语理解", icon: "fas fa-comment", url: "#" },
+                { name: "常识判断", icon: "fas fa-lightbulb", url: "#" },
+                { name: "备考经验", icon: "fas fa-user-graduate", url: "#" }
+            ],
+            entertainment: [
+                { name: "电影推荐", icon: "fas fa-film", url: "#" },
+                { name: "音乐欣赏", icon: "fas fa-music", url: "#" },
+                { name: "游戏娱乐", icon: "fas fa-gamepad", url: "#" },
+                { name: "旅游攻略", icon: "fas fa-umbrella-beach", url: "#" },
+                { name: "美食探店", icon: "fas fa-utensils", url: "#" },
+                { name: "读书分享", icon: "fas fa-book", url: "#" },
+                { name: "健身运动", icon: "fas fa-dumbbell", url: "#" },
+                { name: "摄影技巧", icon: "fas fa-camera", url: "#" },
+                { name: "绘画教程", icon: "fas fa-paint-brush", url: "#" },
+                { name: "手工DIY", icon: "fas fa-tools", url: "#" },
+                { name: "宠物趣事", icon: "fas fa-paw", url: "#" },
+                { name: "时尚穿搭", icon: "fas fa-tshirt", url: "#" },
+                { name: "美妆护肤", icon: "fas fa-palette", url: "#" },
+                { name: "生活技巧", icon: "fas fa-lightbulb", url: "#" }
+            ]
+        };
+
+        // 书架初始数据
+        const initialBookshelf = [
+            { name: "JavaScript高级程序设计", icon: "fas fa-book" },
+            { name: "CSS权威指南", icon: "fas fa-book" },
+            { name: "HTML5与CSS3", icon: "fas fa-book" },
+            { name: "Vue.js实战", icon: "fas fa-book" },
+            { name: "React全栈", icon: "fas fa-book" },
+            { name: "Node.js开发", icon: "fas fa-book" },
+            { name: "算法导论", icon: "fas fa-book" },
+            { name: "数据结构与算法", icon: "fas fa-book" },
+            { name: "设计模式", icon: "fas fa-book" },
+            { name: "计算机网络", icon: "fas fa-book" },
+            { name: "操作系统", icon: "fas fa-book" },
+            { name: "数据库系统", icon: "fas fa-book" }
+        ];
+
+        // 编程书架初始数据
+        const initialProgrammingBookshelf = [
+            { name: "JavaScript权威指南", icon: "fas fa-book" },
+            { name: "Python编程", icon: "fas fa-book" },
+            { name: "Java核心技术", icon: "fas fa-book" },
+            { name: "C++ Primer", icon: "fas fa-book" },
+            { name: "算法图解", icon: "fas fa-book" },
+            { name: "代码大全", icon: "fas fa-book" },
+            { name: "重构", icon: "fas fa-book" },
+            { name: "设计模式", icon: "fas fa-book" },
+            { name: "深入理解计算机系统", icon: "fas fa-book" },
+            { name: "HTTP权威指南", icon: "fas fa-book" },
+            { name: "TCP/IP详解", icon: "fas fa-book" },
+            { name: "Linux命令行", icon: "fas fa-book" }
+        ];
+
+        // 四级书架初始数据
+        const initialCet4Bookshelf = [
+            { name: "四级词汇手册", icon: "fas fa-book" },
+            { name: "历年真题集", icon: "fas fa-book" },
+            { name: "听力训练", icon: "fas fa-book" },
+            { name: "写作指南", icon: "fas fa-book" },
+            { name: "阅读理解", icon: "fas fa-book" },
+            { name: "语法精讲", icon: "fas fa-book" },
+            { name: "口语练习", icon: "fas fa-book" },
+            { name: "翻译技巧", icon: "fas fa-book" },
+            { name: "模拟试卷", icon: "fas fa-book" },
+            { name: "高频词汇", icon: "fas fa-book" },
+            { name: "备考计划", icon: "fas fa-book" },
+            { name: "考试技巧", icon: "fas fa-book" }
+        ];
+
+        // 考公书架初始数据
+        const initialCivilBookshelf = [
+            { name: "行测宝典", icon: "fas fa-book" },
+            { name: "申论范文", icon: "fas fa-book" },
+            { name: "面试技巧", icon: "fas fa-book" },
+            { name: "政策法规", icon: "fas fa-book" },
+            { name: "历年真题", icon: "fas fa-book" },
+            { name: "时事政治", icon: "fas fa-book" },
+            { name: "法律知识", icon: "fas fa-book" },
+            { name: "公文写作", icon: "fas fa-book" },
+            { name: "数量关系", icon: "fas fa-book" },
+            { name: "判断推理", icon: "fas fa-book" },
+            { name: "资料分析", icon: "fas fa-book" },
+            { name: "言语理解", icon: "fas fa-book" }
+        ];
+
+        // 从本地存储加载数据或使用初始数据
+        let categoriesData = JSON.parse(localStorage.getItem('categoriesData')) || initialData;
+        let wisdomData = JSON.parse(localStorage.getItem('wisdomData')) || {};
+        let uploadedBooks = JSON.parse(localStorage.getItem('uploadedBooks')) || [];
+        let bookshelfData = JSON.parse(localStorage.getItem('bookshelfData')) || initialBookshelf;
+        let programmingBookshelfData = JSON.parse(localStorage.getItem('programmingBookshelfData')) || initialProgrammingBookshelf;
+        let cet4BookshelfData = JSON.parse(localStorage.getItem('cet4BookshelfData')) || initialCet4Bookshelf;
+        let civilBookshelfData = JSON.parse(localStorage.getItem('civilBookshelfData')) || initialCivilBookshelf;
+        let currentSearchEngine = localStorage.getItem('currentSearchEngine') || 'baidu';
+        let currentPage = 'home';
+        let editingCategory = null;
+        let uploadedIcon = null;
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示首页
+            showPage('home');
+            
+            // 初始化轮播
+            initCarousels();
+            
+            // 加载分类数据
+            loadCategories();
+            
+            // 加载功法数据
+            loadWisdom();
+            
+            // 加载上传的书籍
+            loadUploadedBooks();
+            
+            // 加载书架数据
+            loadBookshelf();
+            
+            // 设置搜索引擎
+            setSearchEngine(currentSearchEngine);
+            
+            // 绑定事件
+            bindEvents();
+            
+            // 增强壁纸控制
+            enhanceWallpaperControls();
+        });
+
+        // 显示页面
+        function showPage(page) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(page + 'Section').classList.add('active');
+            document.querySelector(`.tab-btn[data-tab="${page}"]`).classList.add('active');
+            currentPage = page;
+        }
+
+        // 初始化所有轮播
+        function initCarousels() {
+            const carousels = [
+                'wallpaperCarousel', 'toolsWallpaperCarousel', 'booksWallpaperCarousel',
+                'fundsWallpaperCarousel', 'programmingWallpaperCarousel', 'cet4WallpaperCarousel', 
+                'civilWallpaperCarousel', 'entertainmentWallpaperCarousel'
+            ];
+            
+            carousels.forEach(carouselId => {
+                initCarousel(carouselId);
+            });
+        }
+
+        // 初始化轮播
+        function initCarousel(carouselId) {
+            const carousel = document.getElementById(carouselId);
+            if (!carousel) return;
+            
+            // 清空现有内容
+            carousel.innerHTML = '';
+            
+            // 添加壁纸
+            wallpapers.forEach((wallpaper, index) => {
+                const slide = document.createElement('div');
+                slide.className = `wallpaper-slide ${index === 0 ? 'active' : ''}`;
+                slide.style.backgroundImage = `url('${wallpaper}')`;
+                carousel.appendChild(slide);
+            });
+            
+            const slides = document.querySelectorAll(`#${carouselId} .wallpaper-slide`);
+            const dotsContainer = document.getElementById(carouselId.replace('Carousel', 'CarouselDots'));
+            
+            if (!dotsContainer || slides.length === 0) return;
+            
+            // 创建轮播点
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = `dot ${index === 0 ? 'active' : ''}`;
+                dot.dataset.index = index;
+                dotsContainer.appendChild(dot);
+            });
+            
+            // 自动轮播功能
+            let currentSlide = 0;
+            const slideInterval = setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                if (dotsContainer.children[currentSlide]) {
+                    dotsContainer.children[currentSlide].classList.remove('active');
+                }
+                
+                currentSlide = (currentSlide + 1) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                if (dotsContainer.children[currentSlide]) {
+                    dotsContainer.children[currentSlide].classList.add('active');
+                }
+            }, 4000); // 每4秒切换一次
+            
+            // 点击圆点切换
+            dotsContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('dot')) {
+                    const index = parseInt(e.target.dataset.index);
+                    
+                    slides[currentSlide].classList.remove('active');
+                    dotsContainer.children[currentSlide].classList.remove('active');
+                    
+                    currentSlide = index;
+                    
+                    slides[currentSlide].classList.add('active');
+                    dotsContainer.children[currentSlide].classList.add('active');
+                    
+                    // 重置自动轮播计时器
+                    clearInterval(slideInterval);
+                    setTimeout(() => {
+                        initCarousel(carouselId); // 重新初始化轮播
+                    }, 100);
+                }
+            });
+        }
+
+        // 通过URL添加壁纸
+        function addWallpaperByUrl(url) {
+            // 验证URL格式
+            if (!isValidImageUrl(url)) {
+                alert('请输入有效的图片URL（支持jpg、png、webp格式）');
+                return;
+            }
+            
+            // 预加载图片验证可用性
+            const img = new Image();
+            img.onload = function() {
+                wallpapers.unshift(url); // 添加到壁纸列表开头
+                saveWallpapers();
+                initCarousels(); // 重新初始化所有轮播
+                document.getElementById('wallpaperModal').style.display = 'none';
+                document.getElementById('wallpaperUrl').value = '';
+                alert('壁纸添加成功！');
+            };
+            img.onerror = function() {
+                alert('图片加载失败，请检查URL是否正确或图片是否可访问');
+            };
+            img.src = url;
+        }
+
+        // 通过文件添加壁纸
+        function addWallpaperByFile(file) {
+            // 验证文件类型
+            if (!isValidImageFile(file)) {
+                alert('请选择有效的图片文件（支持jpg、png、webp格式，最大5MB）');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageUrl = e.target.result;
+                wallpapers.unshift(imageUrl); // 添加到壁纸列表开头
+                saveWallpapers();
+                initCarousels(); // 重新初始化所有轮播
+                document.getElementById('wallpaperModal').style.display = 'none';
+                document.getElementById('wallpaperUpload').value = '';
+                alert('壁纸上传成功！');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 验证图片URL
+        function isValidImageUrl(url) {
+            const imageExtensions = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+            return imageExtensions.some(ext => url.toLowerCase().includes(ext));
+        }
+
+        // 验证图片文件
+        function isValidImageFile(file) {
+            const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+            const maxSize = 5 * 1024 * 1024; // 5MB
+            
+            return validTypes.includes(file.type) && file.size <= maxSize;
+        }
+
+        // 保存壁纸到本地存储
+        function saveWallpapers() {
+            localStorage.setItem('customWallpapers', JSON.stringify(wallpapers));
+        }
+
+        // 删除壁纸功能
+        function deleteWallpaper(index) {
+            if (confirm('确定要删除这张壁纸吗？')) {
+                wallpapers.splice(index, 1);
+                saveWallpapers();
+                initCarousels();
+                alert('壁纸删除成功！');
+                
+                // 关闭管理模态框
+                const modal = document.getElementById('wallpaperManagementModal');
+                if (modal) {
+                    modal.remove();
+                }
+            }
+        }
+
+        // 在壁纸控制区域添加删除按钮
+        function enhanceWallpaperControls() {
+            document.querySelectorAll('.wallpaper-controls').forEach(controls => {
+                // 检查是否已经添加了删除按钮
+                const deleteBtn = controls.querySelector('.delete-wallpaper-btn');
+                if (deleteBtn) {
+                    deleteBtn.style.display = 'block';
+                    // 移除旧的事件监听器
+                    deleteBtn.replaceWith(deleteBtn.cloneNode(true));
+                }
+                
+                // 重新获取按钮并添加事件
+                const newDeleteBtn = controls.querySelector('.delete-wallpaper-btn');
+                newDeleteBtn.addEventListener('click', function() {
+                    showWallpaperManagementModal();
+                });
+            });
+        }
+
+        // 显示壁纸管理模态框
+        function showWallpaperManagementModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.id = 'wallpaperManagementModal';
+            modal.style.display = 'flex';
+            
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 800px;">
+                    <div class="modal-header">
+                        <h3 class="modal-title">管理壁纸</h3>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <div class="wallpaper-grid">
+                        ${wallpapers.map((wallpaper, index) => `
+                            <div class="wallpaper-item">
+                                <img src="${wallpaper}" alt="壁纸 ${index + 1}" style="width: 100%; height: 100%; object-fit: cover;">
+                                <div class="wallpaper-overlay">
+                                    <button class="icon-btn delete-icon" onclick="deleteWallpaper(${index})" style="position: static;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="form-actions">
+                        <button class="cancel-btn">关闭</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // 添加事件监听
+            modal.querySelector('.close-btn').addEventListener('click', function() {
+                modal.remove();
+            });
+            
+            modal.querySelector('.cancel-btn').addEventListener('click', function() {
+                modal.remove();
+            });
+            
+            // 点击模态框外部关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+            
+            // 添加悬停效果
+            modal.querySelectorAll('.wallpaper-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.querySelector('.wallpaper-overlay').style.opacity = '1';
+                });
+                item.addEventListener('mouseleave', function() {
+                    this.querySelector('.wallpaper-overlay').style.opacity = '0';
+                });
+            });
+        }
+
+        // 加载分类数据
+        function loadCategories() {
+            for (const category in categoriesData) {
+                const container = document.getElementById(`${category}-category`);
+                if (container) {
+                    container.innerHTML = '';
+                    
+                    categoriesData[category].forEach((item, index) => {
+                        const card = document.createElement('div');
+                        card.className = 'category-card';
+                        card.dataset.category = category;
+                        card.dataset.index = index;
+                        
+                        // 检查是否是自定义图标（base64格式）
+                        let iconContent = '';
+                        if (item.icon.startsWith('data:image')) {
+                            iconContent = `<img src="${item.icon}" alt="${item.name}">`;
+                        } else {
+                            iconContent = `<i class="${item.icon}"></i>`;
+                        }
+                        
+                        card.innerHTML = `
+                            <div class="category-icon">
+                                ${iconContent}
+                            </div>
+                            <div class="category-name">${item.name}</div>
+                            <div class="edit-overlay">
+                                <button class="icon-btn edit-icon" data-action="edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="icon-btn delete-icon" data-action="delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                        
+                        container.appendChild(card);
+                    });
+                }
+            }
+        }
+
+        // 加载功法数据
+        function loadWisdom() {
+            document.getElementById('homeWisdomContent').value = wisdomData.home || '';
+            document.getElementById('toolsWisdomContent').value = wisdomData.tools || '';
+            document.getElementById('booksWisdomContent').value = wisdomData.books || '';
+            document.getElementById('fundsWisdomContent').value = wisdomData.funds || '';
+            document.getElementById('programmingWisdomContent').value = wisdomData.programming || '';
+            document.getElementById('cet4WisdomContent').value = wisdomData.cet4 || '';
+            document.getElementById('civilWisdomContent').value = wisdomData.civil || '';
+            document.getElementById('entertainmentWisdomContent').value = wisdomData.entertainment || '';
+        }
+
+        // 加载上传的书籍
+        function loadUploadedBooks() {
+            const uploadedFilesContainer = document.getElementById('booksUploadedFiles');
+            uploadedFilesContainer.innerHTML = '';
+            
+            uploadedBooks.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div>
+                        <i class="fas fa-file-pdf" style="color: #e74c3c;"></i>
+                        <span>${file.name}</span>
+                    </div>
+                    <button class="icon-btn delete-icon" data-action="delete-book" data-index="${index}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                uploadedFilesContainer.appendChild(fileItem);
+            });
+        }
+
+        // 加载书架数据
+        function loadBookshelf() {
+            // 加载主书架
+            const bookshelfGrid = document.getElementById('bookshelfGrid');
+            if (bookshelfGrid) {
+                bookshelfGrid.innerHTML = '';
+                
+                bookshelfData.forEach((book, index) => {
+                    const bookItem = document.createElement('div');
+                    bookItem.className = 'book-item';
+                    bookItem.innerHTML = `
+                        <div class="book-icon">
+                            <i class="${book.icon}"></i>
+                        </div>
+                        <div class="book-title">${book.name}</div>
+                    `;
+                    bookshelfGrid.appendChild(bookItem);
+                });
+            }
+            
+            // 加载编程书架
+            const programmingBookshelfGrid = document.getElementById('programmingBookshelfGrid');
+            if (programmingBookshelfGrid) {
+                programmingBookshelfGrid.innerHTML = '';
+                
+                programmingBookshelfData.forEach((book, index) => {
+                    const bookItem = document.createElement('div');
+                    bookItem.className = 'book-item';
+                    bookItem.innerHTML = `
+                        <div class="book-icon">
+                            <i class="${book.icon}"></i>
+                        </div>
+                        <div class="book-title">${book.name}</div>
+                    `;
+                    programmingBookshelfGrid.appendChild(bookItem);
+                });
+            }
+            
+            // 加载四级书架
+            const cet4BookshelfGrid = document.getElementById('cet4BookshelfGrid');
+            if (cet4BookshelfGrid) {
+                cet4BookshelfGrid.innerHTML = '';
+                
+                cet4BookshelfData.forEach((book, index) => {
+                    const bookItem = document.createElement('div');
+                    bookItem.className = 'book-item';
+                    bookItem.innerHTML = `
+                        <div class="book-icon">
+                            <i class="${book.icon}"></i>
+                        </div>
+                        <div class="book-title">${book.name}</div>
+                    `;
+                    cet4BookshelfGrid.appendChild(bookItem);
+                });
+            }
+            
+            // 加载考公书架
+            const civilBookshelfGrid = document.getElementById('civilBookshelfGrid');
+            if (civilBookshelfGrid) {
+                civilBookshelfGrid.innerHTML = '';
+                
+                civilBookshelfData.forEach((book, index) => {
+                    const bookItem = document.createElement('div');
+                    bookItem.className = 'book-item';
+                    bookItem.innerHTML = `
+                        <div class="book-icon">
+                            <i class="${book.icon}"></i>
+                        </div>
+                        <div class="book-title">${book.name}</div>
+                    `;
+                    civilBookshelfGrid.appendChild(bookItem);
+                });
+            }
+        }
+
+        // 设置搜索引擎
+        function setSearchEngine(engine) {
+            document.querySelectorAll('.engine-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.engine-btn[data-engine="${engine}"]`).classList.add('active');
+            currentSearchEngine = engine;
+            localStorage.setItem('currentSearchEngine', engine);
+        }
+
+        // 绑定事件
+        function bindEvents() {
+            // 标签页切换
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tab = this.dataset.tab;
+                    showPage(tab);
+                });
+            });
+            
+            // 搜索引擎切换
+            document.querySelectorAll('.engine-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const engine = this.dataset.engine;
+                    setSearchEngine(engine);
+                });
+            });
+            
+            // 搜索功能
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // 保存功法
+            document.getElementById('saveHomeWisdomBtn').addEventListener('click', function() {
+                saveWisdom('home', document.getElementById('homeWisdomContent').value);
+            });
+            document.getElementById('saveToolsWisdomBtn').addEventListener('click', function() {
+                saveWisdom('tools', document.getElementById('toolsWisdomContent').value);
+            });
+            document.getElementById('saveBooksWisdomBtn').addEventListener('click', function() {
+                saveWisdom('books', document.getElementById('booksWisdomContent').value);
+            });
+            document.getElementById('saveFundsWisdomBtn').addEventListener('click', function() {
+                saveWisdom('funds', document.getElementById('fundsWisdomContent').value);
+            });
+            document.getElementById('saveProgrammingWisdomBtn').addEventListener('click', function() {
+                saveWisdom('programming', document.getElementById('programmingWisdomContent').value);
+            });
+            document.getElementById('saveCet4WisdomBtn').addEventListener('click', function() {
+                saveWisdom('cet4', document.getElementById('cet4WisdomContent').value);
+            });
+            document.getElementById('saveCivilWisdomBtn').addEventListener('click', function() {
+                saveWisdom('civil', document.getElementById('civilWisdomContent').value);
+            });
+            document.getElementById('saveEntertainmentWisdomBtn').addEventListener('click', function() {
+                saveWisdom('entertainment', document.getElementById('entertainmentWisdomContent').value);
+            });
+            
+            // 添加分类项
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    editingCategory = this.dataset.category;
+                    document.getElementById('editItemModal').style.display = 'flex';
+                });
+            });
+            
+            // 分类项编辑和删除
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.icon-btn')) {
+                    const btn = e.target.closest('.icon-btn');
+                    const action = btn.dataset.action;
+                    const card = btn.closest('.category-card');
+                    const category = card.dataset.category;
+                    const index = parseInt(card.dataset.index);
+                    
+                    if (action === 'delete') {
+                        categoriesData[category].splice(index, 1);
+                        saveCategoriesData();
+                        loadCategories();
+                    } else if (action === 'edit') {
+                        editingCategory = category;
+                        const item = categoriesData[category][index];
+                        document.getElementById('itemName').value = item.name;
+                        document.getElementById('itemIcon').value = item.icon.startsWith('data:image') ? '' : item.icon;
+                        document.getElementById('itemUrl').value = item.url;
+                        
+                        // 设置图标预览
+                        const iconPreview = document.getElementById('iconPreview');
+                        if (item.icon.startsWith('data:image')) {
+                            iconPreview.innerHTML = `<img src="${item.icon}" alt="${item.name}">`;
+                            uploadedIcon = item.icon;
+                        } else {
+                            iconPreview.innerHTML = `<i class="${item.icon}"></i>`;
+                            uploadedIcon = null;
+                        }
+                        
+                        document.getElementById('editItemModal').style.display = 'flex';
+                    }
+                }
+            });
+            
+            // 书籍上传
+            document.getElementById('booksUploadArea').addEventListener('click', function() {
+                document.getElementById('booksFileInput').click();
+            });
+            
+            document.getElementById('booksFileInput').addEventListener('change', function(e) {
+                const files = e.target.files;
+                for (let i = 0; i < files.length; i++) {
+                    uploadedBooks.push({
+                        name: files[i].name,
+                        size: files[i].size,
+                        type: files[i].type
+                    });
+                }
+                saveUploadedBooks();
+                loadUploadedBooks();
+            });
+            
+            // 删除上传的书籍
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-action="delete-book"]')) {
+                    const btn = e.target.closest('[data-action="delete-book"]');
+                    const index = parseInt(btn.dataset.index);
+                    uploadedBooks.splice(index, 1);
+                    saveUploadedBooks();
+                    loadUploadedBooks();
+                }
+            });
+            
+            // 图标上传
+            document.getElementById('iconUploadBtn').addEventListener('click', function() {
+                document.getElementById('iconUpload').click();
+            });
+            
+            document.getElementById('iconUpload').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        uploadedIcon = event.target.result;
+                        document.getElementById('iconPreview').innerHTML = `<img src="${uploadedIcon}" alt="图标预览">`;
+                        document.getElementById('itemIcon').value = '';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // 模态框关闭
+            document.querySelectorAll('.close-btn, .cancel-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                    resetEditForm();
+                });
+            });
+            
+            // 保存分类项
+            document.getElementById('saveItemBtn').addEventListener('click', function() {
+                const name = document.getElementById('itemName').value;
+                let icon = document.getElementById('itemIcon').value;
+                const url = document.getElementById('itemUrl').value;
+                
+                // 如果上传了图标，使用上传的图标
+                if (uploadedIcon) {
+                    icon = uploadedIcon;
+                }
+                
+                if (name && icon && url) {
+                    if (editingCategory) {
+                        // 检查是否在编辑现有项
+                        const existingIndex = findExistingItemIndex(editingCategory, name);
+                        if (existingIndex !== -1) {
+                            categoriesData[editingCategory][existingIndex] = { name, icon, url };
+                        } else {
+                            categoriesData[editingCategory].push({ name, icon, url });
+                        }
+                        saveCategoriesData();
+                        loadCategories();
+                        document.getElementById('editItemModal').style.display = 'none';
+                        resetEditForm();
+                    }
+                } else {
+                    alert('请填写所有字段');
+                }
+            });
+            
+            // 壁纸更换
+            document.querySelectorAll('[id^="change"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.getElementById('wallpaperModal').style.display = 'flex';
+                });
+            });
+            
+            // 保存壁纸
+            document.getElementById('saveWallpaperBtn').addEventListener('click', function() {
+                const url = document.getElementById('wallpaperUrl').value;
+                const fileInput = document.getElementById('wallpaperUpload');
+                
+                if (url) {
+                    // 通过URL添加壁纸
+                    addWallpaperByUrl(url);
+                } else if (fileInput.files.length > 0) {
+                    // 通过文件上传添加壁纸
+                    addWallpaperByFile(fileInput.files[0]);
+                } else {
+                    alert('请选择上传文件或输入图片URL');
+                }
+            });
+        }
+
+        // 执行搜索
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) return;
+            
+            let searchUrl;
+            switch (currentSearchEngine) {
+                case 'baidu':
+                    searchUrl = `https://www.baidu.com/s?wd=${encodeURIComponent(query)}`;
+                    break;
+                case 'google':
+                    searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+                    break;
+                case 'bing':
+                    searchUrl = `https://www.bing.com/search?q=${encodeURIComponent(query)}`;
+                    break;
+                case 'github':
+                    searchUrl = `https://github.com/search?q=${encodeURIComponent(query)}`;
+                    break;
+                default:
+                    searchUrl = `https://www.baidu.com/s?wd=${encodeURIComponent(query)}`;
+            }
+            
+            window.open(searchUrl, '_blank');
+        }
+
+        // 保存功法数据
+        function saveWisdom(page, content) {
+            wisdomData[page] = content;
+            localStorage.setItem('wisdomData', JSON.stringify(wisdomData));
+            alert('功法保存成功！');
+        }
+
+        // 保存分类数据
+        function saveCategoriesData() {
+            localStorage.setItem('categoriesData', JSON.stringify(categoriesData));
+        }
+
+        // 保存上传的书籍
+        function saveUploadedBooks() {
+            localStorage.setItem('uploadedBooks', JSON.stringify(uploadedBooks));
+        }
+
+        // 重置编辑表单
+        function resetEditForm() {
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemIcon').value = '';
+            document.getElementById('itemUrl').value = '';
+            document.getElementById('iconPreview').innerHTML = '<i class="fas fa-image"></i>';
+            uploadedIcon = null;
+            editingCategory = null;
+        }
+
+        // 查找现有项索引
+        function findExistingItemIndex(category, name) {
+            for (let i = 0; i < categoriesData[category].length; i++) {
+                if (categoriesData[category][i].name === name) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+    </script>
+</body>
+</html>
